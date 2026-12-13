@@ -1,0 +1,72 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Production Delay Prevention Checklist&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#0f172a;--card:#1e293b;--accent:#38bdf8;--text:#e2e8f0;--muted:#94a3b8;--ok:#22c55e;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+header{background:linear-gradient(135deg,#0ea5e9,#6366f1);padding:60px 20px;text-align:center;}
+header h1{font-size:2.5rem;margin-bottom:12px;}
+header p{font-size:1.15rem;color:#e0f2fe;max-width:700px;margin:0 auto;}
+.container{max-width:960px;margin:0 auto;padding:40px 20px;}
+.section{background:var(--card);border-radius:12px;padding:24px;margin-bottom:24px;box-shadow:0 4px 12px rgba(0,0,0,.3);}
+.section h2{color:var(--accent);margin-bottom:16px;font-size:1.4rem;}
+.check{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #334155;}
+.check:last-child{border-bottom:none;}
+.check input{margin-top:5px;width:20px;height:20px;accent-color:var(--ok);cursor:pointer;}
+.check label{cursor:pointer;flex:1;}
+.check input:checked+label{text-decoration:line-through;color:var(--muted);}
+.progress{text-align:center;font-size:1.1rem;margin-bottom:24px;color:var(--accent);}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:.9rem;}
+.badge{display:inline-block;background:#0ea5e9;color:#fff;padding:4px 12px;border-radius:20px;font-size:.8rem;margin-bottom:16px;}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;span class="badge"&gt;Manufacturing Operations&lt;/span&gt;
+&lt;h1&gt;Production Delay Prevention Checklist&lt;/h1&gt;
+&lt;p&gt;A practical, field-tested checklist to help teams identify and eliminate the most common causes of production delays before they impact your schedule.&lt;/p&gt;
+&lt;/header&gt;
+&lt;div class="container"&gt;
+&lt;div class="progress" id="progress"&gt;0 of 12 items completed&lt;/div&gt;
+&lt;div class="section"&gt;
+&lt;h2&gt;1. Planning &amp;amp; Scheduling&lt;/h2&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c1"&gt;&lt;label for="c1"&gt;Production schedule reviewed and confirmed for the week&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c2"&gt;&lt;label for="c2"&gt;Capacity vs. demand analyzed for each line&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c3"&gt;&lt;label for="c3"&gt;Buffer time built into critical-path tasks&lt;/label&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="section"&gt;
+&lt;h2&gt;2. Materials &amp;amp; Supply Chain&lt;/h2&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c4"&gt;&lt;label for="c4"&gt;Raw material inventory verified against BOM&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c5"&gt;&lt;label for="c5"&gt;Supplier lead times confirmed for pending orders&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c6"&gt;&lt;label for="c6"&gt;Critical parts flagged and expedited if at risk&lt;/label&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="section"&gt;
+&lt;h2&gt;3. Equipment &amp;amp; Maintenance&lt;/h2&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c7"&gt;&lt;label for="c7"&gt;Preventive maintenance completed on all machines&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c8"&gt;&lt;label for="c8"&gt;Downtime logs reviewed for recurring issues&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c9"&gt;&lt;label for="c9"&gt;Spare parts available for high-risk equipment&lt;/label&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="section"&gt;
+&lt;h2&gt;4. People &amp;amp; Communication&lt;/h2&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c10"&gt;&lt;label for="c10"&gt;Staffing levels confirmed for all shifts&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c11"&gt;&lt;label for="c11"&gt;Cross-training completed to cover absences&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="c12"&gt;&lt;label for="c12"&gt;Escalation contacts and daily stand-ups scheduled&lt;/label&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;footer&gt;
+&amp;copy; 2026 Production Delay Prevention Checklist &amp;middot; Keep operations running smoothly.
+&lt;/footer&gt;
+&lt;script&gt;
+var boxes=document.querySelectorAll('.check input');
+function update(){
+var done=0;boxes.forEach(function(b){if(b.checked)done++;});
+document.getElementById('progress').textContent=done+' of '+boxes.length+' items completed';
+}
+boxes.forEach(function(b){b.addEventListener('change',update);});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
